@@ -98,6 +98,35 @@ once any of them is cited in the audit author's own paper, that note becomes aud
 must clear G4 on its own mechanism assumptions. Recursion stops at the raw data, not at a citation:
 it is not circular reasoning, because there is an external termination point.
 
+## G4 addendum (16 notes stopped at G3)
+
+The main report stops at G3 for the 16 notes above, per the sequential rule ("failure at any gate stops
+the screen"). `g4_addendum.html` answers a counterfactual question without changing those stop
+positions: **if G3 were waved through, what would G4 say?**
+
+G4 requires four external yardsticks, all from the Milk Sad data field rather than from the notes:
+
+- **M1 mechanism facts** — the weak PRNG that produced the 57 raw secp256k1 keys (byte 0 occurs in
+  77.2% of keys at positions 0–2, 78.9% at position 3, 50.9% at position 4, 8.8% at position 7).
+- **M2 derived null `q_M`** — the deviation from uniform `q` is a systematic, aligned excess of zero
+  bytes; `V_diag` = 5.92 / 6.10 / 5.74 against thresholds 1.07 / 1.29 / 1.39, `lambda = m n Delta(q', q)`,
+  `m = 32`, `k = 256`.
+- **M3 independent controls** — CSPRNG and hashed-address controls are not flagged.
+- **M4 object type** — static distributional misspecification on a fixed finite sample (`n = 57`) of
+  categorical counts; not an iterative attacker, not a black-box circuit/hash query, not a multiparty
+  protocol, not a constraint-satisfaction problem.
+
+Result: **16/16 fail the G4 addendum; 0 re-enter the diagnostic chain.** Fourteen fail because their
+randomness/null model is not isomorphic to M1–M4 (e.g. 000133 decides the distance between two circuits
+rather than evaluating one null against counts; 000208 drives structure *to* the random distribution;
+000095 concerns collision search on a black-box hash while the 57 keys are already known; 000199 deals
+with Byzantine coin-flip budgets while `V_diag` already has a design-effect correction and direct
+AUC = 1.00 evidence under 30% interfering sparse tests). Two retain limited citing value outside the
+diagnostic chain: 000093 as a template for proving a null expectation, and 000208 only as a parameter
+for a reverse noise-injection stress test.
+
+With this addendum, the G4 column of the main report has no blanks left across all 22 notes.
+
 ## Corrected integration plan
 
 - **Keep** 000011's G4 checklist and minimal-breaking-vector format; use 000037 and 000131 as
@@ -112,10 +141,13 @@ it is not circular reasoning, because there is an external termination point.
 ## Files
 
 - `audit_report.html` — full 22-row per-gate audit report with filter controls (Chinese).
+- `g4_addendum.html` — G4 addendum for the 16 notes stopped at G3, with per-note mechanism verdicts (Chinese).
 - `build_audit.py` — generator script containing all 22 per-gate verdicts.
-- `cards.json` — structured reading cards for the 222 notes, used by `build_audit.py` for titles and URLs.
+- `build_g4_addendum.py` — generator script containing the 16 G4 addendum verdicts.
+- `cards.json` — structured reading cards for the 222 notes, used by both scripts for titles and URLs.
 
-To regenerate the report: `python build_audit.py` in this directory (with `cards.json` alongside).
+To regenerate both reports: `python build_audit.py && python build_g4_addendum.py` in this directory
+(with `cards.json` alongside).
 
 ## Provenance and license
 
