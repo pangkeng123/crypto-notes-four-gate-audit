@@ -5,9 +5,17 @@ This repository applies the four-gate audit of null-distribution misspecificatio
 to the 22 notes that a prior relevance pass shortlisted from
 [anthropics/crypto-notes](https://github.com/anthropics/crypto-notes) (222 numbered research notes, 000001–000222).
 
-Scope: **22 notes only** (10 S-tier + 12 A-tier from the earlier relevance screen). This is not a
-review of all 222 notes, and not an endorsement or critique of Anthropic. It is a worked example of
-using the fourth gate on material that is itself presented "as is", without peer review.
+> **Positioning — read this first.** This is a **self-audit of the author's own shortlist**, not an
+> evaluation of the correctness of Anthropic's 222 research notes. All mathematical results in those
+> notes stand untouched. The single question asked here is: *can any of these 22 notes be used as a
+> component of the author's `V_diag` workflow?* Every rejection is a statement about scope and
+> mechanism fit, not about whether a theorem is valid. The substantive corrections in this repository
+> are retractions of the author's own earlier relevance matches and integration routes.
+
+Scope: **22 notes only** (10 S-tier + 12 A-tier selected by relevance to the author's own method,
+not a random sample from the 222; no conclusion here generalizes to the full repository). This is
+not a review of all 222 notes, and not an endorsement or critique of Anthropic. It is a worked
+example of using the fourth gate on material that is itself presented "as is", without peer review.
 
 ## Background: the four gates
 
@@ -35,9 +43,9 @@ not a missing criterion.
 
 ## Result summary
 
-All 22 notes clear G1. Only **3 clear all four gates**; 19 are stopped.
+All 22 notes clear G1. **3 clear all four gates**; 19 are out of scope for integration into `V_diag`.
 
-| Stopped at | Count | Notes |
+| Sequential stop | Count | Notes |
 |---|---|---|
 | Pass (all four) | 3 | 000037, 000011, 000131 |
 | G2 | 1 | 000090 |
@@ -64,7 +72,7 @@ They pass in their role as **mechanism-level evidence and delivery format**:
 Together they form the skeleton of the fourth gate: motivation (000037), necessity (000131),
 and engineering delivery (000011).
 
-### Representative rejections
+### Representative out-of-scope findings
 
 - **000090** stops at G2. Its "57% vs 7%" break-count comparison classifies designs with language
   models that had seen the schemes and their outcomes; overruling trapdoor cases changes the rates to
@@ -116,14 +124,14 @@ G4 requires four external yardsticks, all from the Milk Sad data field rather th
   categorical counts; not an iterative attacker, not a black-box circuit/hash query, not a multiparty
   protocol, not a constraint-satisfaction problem.
 
-Result: **16/16 fail the G4 addendum; 0 re-enter the diagnostic chain.** Fourteen fail because their
-randomness/null model is not isomorphic to M1–M4 (e.g. 000133 decides the distance between two circuits
+Result: **16/16 are out of scope for `V_diag` integration; 0 re-enter the diagnostic chain.**
+Fourteen have a randomness/null model that is not isomorphic to M1–M4 (e.g. 000133 decides the distance between two circuits
 rather than evaluating one null against counts; 000208 drives structure *to* the random distribution;
 000095 concerns collision search on a black-box hash while the 57 keys are already known; 000199 deals
 with Byzantine coin-flip budgets while `V_diag` already has a design-effect correction and direct
 AUC = 1.00 evidence under 30% interfering sparse tests). Two retain limited citing value outside the
 diagnostic chain: 000093 as a template for proving a null expectation, and 000208 only as a parameter
-for a reverse noise-injection stress test.
+for a reverse noise-injection stress test. No theorem in those 16 notes is claimed to be incorrect.
 
 With this addendum, the G4 column of the main report has no blanks left across all 22 notes.
 
@@ -140,8 +148,9 @@ With this addendum, the G4 column of the main report has no blanks left across a
 
 ## Files
 
-- `audit_report.html` — full 22-row per-gate audit report with filter controls (Chinese).
-- `g4_addendum.html` — G4 addendum for the 16 notes stopped at G3, with per-note mechanism verdicts (Chinese).
+- `audit_report.html` — full 22-row per-gate audit report with filter controls (English).
+- `g4_addendum.html` — G4 addendum for the 16 notes stopped at G3, with per-note mechanism verdicts (English).
+- `audit_report_zh.html`, `g4_addendum_zh.html` — Chinese archives of both reports.
 - `build_audit.py` — generator script containing all 22 per-gate verdicts.
 - `build_g4_addendum.py` — generator script containing the 16 G4 addendum verdicts.
 - `cards.json` — structured reading cards for the 222 notes, used by both scripts for titles and URLs.
