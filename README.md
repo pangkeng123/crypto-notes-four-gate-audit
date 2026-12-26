@@ -1,5 +1,8 @@
 # Four-gate audit of 22 selected notes from `anthropics/crypto-notes`
 
+> Method & runnable diagnostic → [pangkeng123/four-gate-audit](https://github.com/pangkeng123/four-gate-audit)
+> (`python -m vdiag examples/milksad_min.json --human`, `llms.txt`, `SKILL.md`, `docs/G4_CHECKLIST.md`).
+
 This repository applies the four-gate audit of null-distribution misspecification from
 [pangkeng123/four-gate-audit](https://github.com/pangkeng123/four-gate-audit)
 to the 22 notes that a prior relevance pass shortlisted from
